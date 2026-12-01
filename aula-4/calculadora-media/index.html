@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de Média</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body>
+  <div id="app" class="container py-4">
+    <h1>Calculadora de Média</h1>
+    <p>Informe duas notas de 0 a 10. Os dois campos são obrigatórios.</p>
+
+    <form @submit.prevent="calcular">
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <label for="nota1" class="form-label">Nota 1</label>
+          <input id="nota1" type="number" class="form-control"
+                 v-model.number="nota1" @input="limpar"
+                 required min="0" max="10" step="any">
+        </div>
+        <div class="col-12 col-md-6">
+          <label for="nota2" class="form-label">Nota 2</label>
+          <input id="nota2" type="number" class="form-control"
+                 v-model.number="nota2" @input="limpar"
+                 required min="0" max="10" step="any">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary mt-3">Calcular</button>
+    </form>
+
+    <div v-if="mensagem" class="alert mt-3" :class="aprovado ? 'alert-success' : 'alert-warning'" role="status">
+      {{ mensagem }}
+    </div>
+
+    <p class="text-secondary mt-4 mb-1">Rafael Lopes Bassan (RA: 22612654)</p>
+    <p class="text-secondary">Profa. Kadidja Valéria · Desenvolvimento de Interface · Unidade 6</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          nota1: null,
+          nota2: null,
+          mensagem: "",
+          aprovado: false
+        };
+      },
+      methods: {
+        calcular() {
+          const media = (this.nota1 + this.nota2) / 2;
+          const texto = media.toLocaleString("pt-BR", {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 2
+          });
+
+          if (media >= 7) {
+            this.aprovado = true;
+            this.mensagem = "Média " + texto + " · Aprovado";
+          } else {
+            this.aprovado = false;
+            this.mensagem = "Média " + texto + " · Em recuperação";
+          }
+        },
+        limpar() {
+          this.mensagem = "";
+        }
+      }
+    }).mount("#app");
+  </script>
+</body>
+</html>
