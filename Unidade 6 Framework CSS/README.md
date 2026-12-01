@@ -1,4 +1,4 @@
-# Aula 4: Frameworks CSS e interfaces web (Unidade 6)
+# Unidade 6: Frameworks CSS e interfaces web
 
 Desenvolvimento de Interface · ADS · CEUB · Profa. Kadidja Valéria
 
@@ -6,14 +6,15 @@ Desenvolvimento de Interface · ADS · CEUB · Profa. Kadidja Valéria
 Rafael Lopes Bassan (RA: 22612654)
 
 ## Conteúdo
-| Pasta | Descrição |
+| Arquivo | Descrição |
 |---|---|
-| `calculadora-media/` | Calculadora de média de duas notas com Bootstrap e Vue |
+| `index.html` | Calculadora de média de duas notas com Bootstrap e Vue |
+| `captura-tela-estreita.png` | Captura da janela estreita |
+| `captura-tela-larga.png` | Captura da janela larga |
 
 ## Como executar
-1. Abra a pasta `calculadora-media/`.
-2. Abra o arquivo `index.html` no navegador (ou com o Live Server do VS Code).
-3. É preciso acesso à internet para carregar o Bootstrap e o Vue.
+1. Abra o arquivo `index.html` desta pasta no navegador (ou com o Live Server do VS Code).
+2. É preciso acesso à internet para carregar o Bootstrap e o Vue.
 
 ## Testes
 | Entrada ou ação | Resultado esperado | O que observamos |
@@ -29,11 +30,11 @@ Rafael Lopes Bassan (RA: 22612654)
 ## Responsividade
 Tela estreita: os campos Nota 1 e Nota 2 ficam um embaixo do outro, ocupando a linha inteira (`col-12`).
 
-![Tela estreita](calculadora-media/captura-tela-estreita.png)
+![Tela estreita](captura-tela-estreita.png)
 
 Tela larga: a partir de 768 px cada campo ocupa metade da linha (`col-md-6`), lado a lado.
 
-![Tela larga](calculadora-media/captura-tela-larga.png)
+![Tela larga](captura-tela-larga.png)
 
 ## Fechamento individual
 **Qual classe do Bootstrap ajudou a organizar os campos?** As classes `col-12 col-md-6` dentro de `row`: cada campo ocupa a linha toda em telas estreitas e metade a partir de 768 px.
